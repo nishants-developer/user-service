@@ -14,10 +14,19 @@ public class User implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(nullable = false)
+    private String firstName;
+    @Column(nullable = false)
+    private String lastName;
+    @Column(unique = true,nullable = false)
+    private String email;
 
     @Column(unique = true)
     private String username;
+    @Column(nullable = false)
     private String password;
+    @Column(unique = true,nullable = false)
+    private Long mobile;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
